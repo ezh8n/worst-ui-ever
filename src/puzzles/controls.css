@@ -1,0 +1,223 @@
+/* Password editor */
+.p-password .code-field { display: flex; min-width: 0; gap: 8px; }
+.p-password .code-field input {
+  min-width: 0;
+  flex: 1;
+  font: bold 18px/1.3 ui-monospace, monospace;
+  letter-spacing: .05em;
+}
+.p-password .restore { font-size: 14px; white-space: nowrap; }
+.p-password .code-keys { display: grid; grid-template-columns: repeat(5,1fr); gap: 8px; }
+.p-password .code-keys button { font: bold 18px/1 ui-monospace, monospace; background: var(--soft); padding-inline: 4px; }
+.p-password .code-keys button:hover { color: var(--blue); border-color: currentColor; }
+.p-password ul { display: grid; gap: 6px; margin: 2px 0; padding: 0; list-style: none; }
+.p-password li { display: flex; align-items: center; gap: 9px; font-size: 14px; line-height: 1.4; }
+.p-password li span {
+  display: grid;
+  place-items: center;
+  height: 20px;
+  min-width: 20px;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 700;
+}
+.p-password li.valid { color: var(--muted); }
+.p-password li.valid span { color: var(--green); background: #e7f8f1; }
+
+/* Temperature menu */
+.p-dropdown .temperature {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 68px;
+  font-size: 20px;
+  color: var(--blue);
+  background: var(--soft);
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+.p-dropdown output { color: var(--ink); font-size: 30px; font-weight: 750; font-variant-numeric: tabular-nums; }
+.p-dropdown label {
+  display: grid;
+  grid-template-columns: 1fr minmax(142px, 55%);
+  gap: 6px;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 600;
+}
+.p-dropdown select { width: 100%; min-width: 0; font-variant-numeric: tabular-nums; cursor: pointer; }
+
+/* The orbit rotates as a unit. Counter-rotate each key to preserve readability. */
+.p-keyboard .spelling { display: flex; justify-content: center; gap: 8px; margin-bottom: 16px; }
+.p-keyboard .spelling span {
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+  font-weight: 800;
+  width: 40px;
+  height: 44px;
+  color: var(--muted);
+  border-bottom: 2px solid var(--line);
+}
+.p-keyboard .spelling span.typed { border-color: var(--blue); color: var(--blue); background: var(--soft); }
+.p-keyboard .dial {
+  position: relative;
+  width: min(254px, 100%);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  margin-inline: auto;
+  background: var(--soft);
+  border-radius: 50%;
+  overflow: clip;
+}
+.p-keyboard .dial::before {
+  content: '';
+  position: absolute;
+  inset: 34px;
+  border-radius: 50%;
+  border: 2px dashed var(--line);
+}
+.p-keyboard .brake {
+  z-index: 1;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 4px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: white;
+  width: 88px;
+  height: 88px;
+  font-weight: 700;
+}
+.p-keyboard .orbit { --turn: 0deg; transform: rotate(var(--turn)); pointer-events: none; }
+.p-keyboard .orbit, .p-keyboard .spoke { position: absolute; inset: 0; }
+.p-keyboard .spoke { transform: rotate(var(--angle)); display: flex; justify-content: center; }
+.p-keyboard .spoke button {
+  pointer-events: auto;
+  transform: rotate(calc(0deg - var(--angle) - var(--turn)));
+  margin-top: 9px;
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 18px;
+  font-weight: 750;
+  box-shadow: 0 2px 0 var(--line);
+}
+.p-keyboard .spoke button:hover { color: var(--blue); border-color: currentColor; }
+
+/* Automatic or stepwise timing */
+.p-timing .humanity { display: grid; gap: 18px; padding: 24px 14px 32px; }
+.p-timing output, .p-loading output {
+  display: block;
+  font-size: 48px;
+  font-weight: 780;
+  line-height: 1.15;
+  letter-spacing: -.045em;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.p-timing .scale { --position: 0%; position: relative; margin-top: 10px; background: var(--line); height: 12px; border-radius: 10px; }
+.p-timing .sweet { position: absolute; background: var(--blue); left: 70%; width: 10%; top: -7px; bottom: -7px; border-radius: 6px; }
+.p-timing .knob {
+  position: absolute;
+  top: 50%;
+  left: var(--position);
+  transform: translate(-50%,-50%);
+  background: var(--ink);
+  border: 3px solid white;
+  height: 32px;
+  width: 16px;
+  border-radius: 10px;
+  box-shadow: 0 1px 5px #1217354d;
+}
+.p-timing .in-zone .knob { background: var(--green); }
+.p-timing .ticks { position: relative; display: flex; justify-content: space-between; color: var(--muted); font-size: 13px; }
+.p-timing .ticks strong { color: var(--blue); position: absolute; left: 75%; transform: translateX(-50%); white-space: nowrap; }
+.p-timing .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* Runaway submit */
+.p-runaway .chase {
+  --bw: 116px;
+  --bh: 48px;
+  height: 216px;
+  position: relative;
+  outline: 8px solid var(--soft);
+  background: var(--soft);
+  margin: 12px 8px 22px;
+  border-radius: 8px;
+}
+.p-runaway .runner.primary { position: absolute; width: var(--bw); height: var(--bh); padding: 0; transition: none; }
+.p-runaway .pin {
+  position: absolute;
+  left: 14%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  width: 48px;
+  height: var(--bh);
+  padding: 0;
+  border: 2px dashed var(--line);
+  color: var(--muted);
+  background: transparent;
+}
+.p-runaway .pin[hidden] { display: none; }
+.p-runaway .pin:hover { color: var(--blue); border-color: currentColor; }
+.p-runaway .energy { display: flex; gap: 10px; align-items: center; justify-content: center; color: var(--muted); font-size: 14px; min-height: 25px; }
+.p-runaway .energy b { letter-spacing: .1em; color: #ce3e68; font-size: 17px; }
+
+/* The missing percent is detachable. */
+.p-loading { position: relative; }
+.p-loading .transfer { text-align: center; padding: 18px 0 26px; }
+.p-loading .progress-drop { display: block; width: 100%; padding: 12px 0; margin: 14px 0 4px; border: 1px solid transparent; background: transparent; }
+.p-loading .progress-drop span {
+  display: block;
+  background: var(--line);
+  border-radius: 10px;
+  height: 16px;
+  overflow: hidden;
+}
+.p-loading .progress-drop span::after { content: ''; display: block; width: 99%; height: 100%; border-radius: inherit; background: var(--blue); }
+.p-loading .progress-drop.ready { outline: 2px dashed var(--blue); outline-offset: 1px; }
+.p-loading .progress-drop.complete span::after { width: 100%; background: var(--green); }
+.p-loading .receipt { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 18px 10px 6px 0; border-top: 1px dashed var(--line); font-size: 14px; font-weight: 600; }
+.p-loading .coupon {
+  position: relative;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+  background: #ffdf87;
+  color: #3d2a03;
+  border: 0;
+  border-radius: 5px;
+  font-weight: 800;
+  min-width: 108px;
+  transform: rotate(-4deg);
+}
+.p-loading .coupon::before, .p-loading .coupon::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: white;
+  border-radius: 50%;
+  top: calc(50% - 6px);
+  left: -6px;
+}
+.p-loading .coupon::after { left: auto; right: -6px; }
+.p-loading .coupon[aria-pressed=true] { transform: none; background: var(--soft); color: var(--blue); }
+.p-loading .token {
+  position: absolute;
+  z-index: 1;
+  transform: translate(-50%,-50%) rotate(-6deg);
+  color: #3d2a03;
+  background: #ffdf87;
+  border-radius: 6px;
+  font-weight: 800;
+  padding: 5px 8px;
+  pointer-events: none;
+}

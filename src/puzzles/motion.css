@@ -1,0 +1,214 @@
+.p-physics canvas,
+.p-windows .photo-desk {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+  background-color: var(--soft);
+  background-image: radial-gradient(#91a4cd55 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.p-physics .launch-controls {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto 1fr 4ch;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 650;
+}
+.p-physics .launch-controls input {
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  margin: 0;
+  width: 100%;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+.p-physics output { color: var(--blue); font-variant-numeric: tabular-nums; }
+
+.p-gravity .well-grid {
+  display: grid;
+  align-items: center;
+  text-align: center;
+  grid-template-columns: 1fr minmax(60px, .75fr) 1fr;
+  gap: 6px;
+}
+.p-gravity .assignment, .p-gravity .reading {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.p-gravity .well-grid strong, .p-gravity .well-grid output {
+  font: 800 22px/1.1 monospace;
+  letter-spacing: 2px;
+  color: var(--ink);
+}
+.p-gravity .falling-arrow {
+  color: var(--blue);
+  font: 400 38px/44px system-ui;
+}
+.p-gravity button.clear { padding: 6px 10px; font-size: 14px; }
+.p-gravity .well {
+  position: relative;
+  height: 222px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  color: var(--muted);
+  cursor: text;
+}
+.p-gravity .level, .p-gravity .glyph {
+  height: 25%;
+  display: grid;
+  place-items: center;
+  font: 750 26px/1 system-ui;
+}
+.p-gravity .level + .level { border-top: 1px dashed var(--line); }
+.p-gravity .glyph {
+  position: absolute;
+  inset-inline: 0;
+  background: var(--blue);
+  color: #fff;
+  border: 2px solid var(--soft);
+  border-radius: 11px;
+}
+.p-gravity .drop-keys, .p-maze .step-buttons {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(4, 1fr);
+}
+.p-gravity .drop-keys button, .p-maze .step-buttons button {
+  font-size: 20px;
+  padding: 6px;
+  touch-action: manipulation;
+}
+
+.p-maze .terms-maze {
+  display: grid;
+  grid-template-columns: 1fr min(60%, 220px);
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+.p-maze .legal {
+  height: 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  padding: 12px 8px 8px 12px;
+  border-right: 1px solid var(--line);
+}
+.p-maze .terms-meter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.p-maze output { color: var(--blue); font-variant-numeric: tabular-nums; }
+.p-maze .clauses { position: relative; overflow: hidden; }
+.p-maze article { position: absolute; inset: 0 0 auto; }
+.p-maze article p {
+  margin: 0 0 13px;
+  color: var(--muted);
+  line-height: 1.5;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.p-maze svg, .p-draw svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: none;
+  user-select: none;
+  cursor: pointer;
+}
+.p-maze svg polyline { fill: none; stroke: #e5eaf5; stroke-width: 13; stroke-linecap: round; stroke-linejoin: round; }
+.p-maze svg .guide { stroke: var(--blue); opacity: .33; }
+.p-maze svg circle { fill: #98a6c3; }
+.p-maze svg .goal-dot { fill: var(--green); }
+.p-maze svg .thumb { fill: var(--blue); cursor: grab; }
+
+.p-windows .photo-desk {
+  position: relative;
+  overflow: hidden;
+  height: auto;
+  aspect-ratio: 1.25;
+  max-height: 312px;
+  margin-bottom: 8px;
+  user-select: none;
+}
+.p-windows button.pane, .p-windows button.dock {
+  position: absolute;
+  padding: 0;
+  height: 41%;
+  width: 24%;
+  border-radius: 6px;
+  touch-action: none;
+  overflow: hidden;
+  transition: none;
+}
+.p-windows button.dock {
+  top: 5%;
+  border: 1.5px dashed #8ca5d1;
+  background: #fff9;
+  color: var(--blue);
+  font-size: 20px;
+}
+.p-windows button.pane {
+  display: grid;
+  grid-template-rows: 20px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  z-index: 1;
+  border: 1px solid #8ca5d1;
+  background: white;
+  cursor: grab;
+  box-shadow: 0 4px 8px #263b7322;
+}
+.p-windows button.pane.docked { border-radius: 1px; box-shadow: none; border-width: 0; }
+.p-windows button.pane[aria-pressed=true], .p-windows button.pane.moving {
+  outline: 3px solid var(--blue);
+  z-index: 2;
+}
+.p-windows button.pane.moving { cursor: grabbing; z-index: 3; }
+.p-windows button.dock:focus-visible { z-index: 4; }
+.p-windows .pane svg { display: block; width: 100%; height: 100%; min-height: 0; }
+.p-windows .titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7px;
+  font: 700 12px system-ui;
+  background: var(--ink);
+  color: white;
+}
+.p-windows .titlebar i { width: 4px; height: 4px; border-radius: 50%; box-shadow: -7px 0, -14px 0; background: currentColor; }
+.p-windows output { display: block; text-align: center; }
+
+.p-draw .signature {
+  background: var(--blue);
+  color: white;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.p-draw .signature svg { max-height: 258px; margin: auto; cursor: crosshair; }
+.p-draw .signature svg:focus-visible { outline: 3px solid white; outline-offset: -5px; }
+.p-draw .signature text { font: 700 18px system-ui, sans-serif; text-anchor: middle; fill: #fff; pointer-events: none; }
+.p-draw .signature text.confirm { font-size: 24px; opacity: .42; }
+.p-draw .signature polyline { stroke-linejoin: round; stroke-linecap: round; fill: none; }
+.p-draw .signature .star-guide { stroke: #fff; stroke-width: 2; stroke-dasharray: 6 7; opacity: .2; }
+.p-draw .signature .show-guide .star-guide { opacity: .72; }
+.p-draw .signature .ink { stroke: white; stroke-width: 5; }
+.p-draw .signature g circle { fill: var(--blue); stroke: white; stroke-width: 1.6; }
+.p-draw .signature g.visited circle { fill: white; }
+.p-draw .signature g.next circle { fill: #c3fb75; stroke: #c3fb75; }
+.p-draw .signature g.visited text, .p-draw .signature g.next text { fill: var(--ink); }
+.p-draw .signature-tools { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+.p-draw output { font-weight: 700; }

@@ -1,0 +1,27 @@
+{
+  "name": "worst-ui-ever",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "tsx tests/play.ts",
+    "offline": "npm run build && node scripts/offline.mjs"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "vite": "^7.3.0",
+    "@types/node": "^24.10.0",
+    "playwright": "^1.57.0",
+    "tsx": "^4.21.0"
+  },
+  "dependencies": {
+    "pretendard": "^1.3.9",
+    "lucide": "^0.562.0"
+  }
+}
